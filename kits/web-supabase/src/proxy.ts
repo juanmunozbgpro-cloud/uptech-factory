@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { AUTH_COOKIE, serverSupabaseUrl } from "@/lib/supabase/config";
 
 // Refresca la sesión en cada petición y protege /app.
 export async function proxy(request: NextRequest) {
@@ -8,7 +9,8 @@ export async function proxy(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return response;
 
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(serverSupabaseUrl(url), key, {
+    cookieOptions: { name: AUTH_COOKIE },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (toSet) => {

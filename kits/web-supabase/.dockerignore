@@ -4,3 +4,8 @@ node_modules
 !.env.example
 .git
 supabase/.temp
+e2e
+playwright.config.ts
+docker-compose.yml
+test-results
+playwright-report

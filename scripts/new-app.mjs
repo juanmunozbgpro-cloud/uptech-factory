@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Crea la app a partir de un kit, de forma determinista.
 // Uso: node scripts/new-app.mjs web-supabase [carpeta-destino]   (por defecto: la raíz del repo)
-import { cpSync, existsSync, readdirSync, rmSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,12 +22,13 @@ cpSync(join(root, "kits", kit), target, {
   recursive: true,
   filter: (src) => !src.split(/[\\/]/).some((part) => skip.has(part)),
 });
+// Un project_id único por app evita choques si corren varias apps con Supabase a la vez.
+const cfg = join(target, "supabase", "config.jsonc");
+if (existsSync(cfg)) {
+  const id = basename(target).toLowerCase().replace(/[^a-z0-9-]/g, "-") || "app";
+  writeFileSync(cfg, readFileSync(cfg, "utf8").replace(/"project_id":\s*"[^"]*"/, `"project_id": "${id}"`));
+}
 // Si la app se crea en la raíz, el repo deja de ser plantilla: se quitan los kits.
 if (target === resolve(root)) rmSync(join(root, "kits"), { recursive: true, force: true });
 console.log(`App creada desde kits/${kit} en ${target}.
-Siguiente:
-  npm install
-  npx supabase start
-  npx supabase status -o env   -> copia los valores a .env.local (ver .env.example)
-  npm run dev
-  node scripts/check.mjs`);
+Siguiente: npm install && npm run dev   (arranca Docker, Supabase y la app)`);
