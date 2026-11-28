@@ -36,7 +36,7 @@ const scripts = existsSync(pkgPath) ? JSON.parse(readFileSync(pkgPath, "utf8")).
 const npm = (s) => step(s, "npm", ["run", "-s", s]);
 
 // 1. Secretos
-if (has("gitleaks")) step("secrets", "gitleaks", ["detect", "--no-banner", "--redact", "-q"]);
+if (has("gitleaks")) step("secrets", "gitleaks", ["detect", "--no-banner", "--redact", "--log-level", "error"]);
 else console.log("skip  secrets (instala gitleaks)");
 
 // 2. Node / TypeScript (se activan cuando el kit añade los scripts)

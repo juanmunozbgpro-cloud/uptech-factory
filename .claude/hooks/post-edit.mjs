@@ -8,14 +8,16 @@ const file = input.tool_input?.file_path;
 if (!file || !existsSync(file)) process.exit(0);
 
 const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-const isWin = process.platform === "win32";
-const eslint = join(root, "node_modules", ".bin", isWin ? "eslint.cmd" : "eslint");
+// Sin shell: con shell en Windows los argumentos se concatenan sin comillas y una
+// ruta con espacios ("C:\Users\Juan Munoz\...") llega partida. Por eso se lanza el
+// JS de eslint con node directamente, y ruff (un .exe) sin shell.
+const eslint = join(root, "node_modules", "eslint", "bin", "eslint.js");
 
 let r = null;
 if (/\.(m?[jt]sx?)$/.test(file) && existsSync(eslint)) {
-  r = spawnSync(eslint, ["--no-warn-ignored", file], { cwd: root, encoding: "utf8", shell: isWin });
+  r = spawnSync(process.execPath, [eslint, "--no-warn-ignored", file], { cwd: root, encoding: "utf8" });
 } else if (/\.py$/.test(file)) {
-  r = spawnSync("ruff", ["check", file], { cwd: root, encoding: "utf8", shell: isWin });
+  r = spawnSync("ruff", ["check", file], { cwd: root, encoding: "utf8" });
   if (r.error) r = null; // ruff no instalado
 }
 
