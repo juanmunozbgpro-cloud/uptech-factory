@@ -1,0 +1,41 @@
+schema_version: "1.0"
+
+preset:
+  id: "uptech"
+  name: "UpTech Factory"
+  version: "1.0.0"
+  description: "Constitución y plantillas de UpTech: journeys end-to-end, diseño primero, seguridad verificable y check como definición de terminado."
+  author: "UpTech Solutions"
+  repository: "https://github.com/juanmunozbgpro-cloud/uptech-factory"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.1.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "constitution-template"
+      file: "templates/constitution-template.md"
+      description: "Constitución de UpTech Factory"
+      replaces: "constitution-template"
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-addendum.md"
+      description: "Diseño, datos y acceso, seguridad y módulos opcionales"
+      strategy: "append"
+    - type: "template"
+      name: "plan-template"
+      file: "templates/plan-addendum.md"
+      description: "Kit por defecto y señales para salir de él"
+      strategy: "append"
+    - type: "template"
+      name: "tasks-template"
+      file: "templates/tasks-addendum.md"
+      description: "Orden de construcción por historia y puertas de verificación"
+      strategy: "append"
+
+tags:
+  - "uptech"
+  - "supabase"
+  - "nextjs"

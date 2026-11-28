@@ -1,0 +1,21 @@
+# Preview local de producción: misma imagen que en EasyPanel, contra el Supabase local.
+# No lo lances a mano: usa `npm run preview` (calcula las variables y la red).
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    environment:
+      SUPABASE_INTERNAL_URL: ${SUPABASE_INTERNAL_URL}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY}
+    ports:
+      - "3100:3000"
+    networks: [supabase]
+
+networks:
+  supabase:
+    external: true
+    name: ${SUPABASE_NETWORK}

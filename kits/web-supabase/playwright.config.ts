@@ -1,0 +1,26 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Las pruebas e2e corren contra la preview de producción (imagen Docker), no contra `next dev`.
+export default defineConfig({
+  testDir: "e2e",
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? "line" : "list",
+  use: {
+    baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3100",
+    // En CI la salida debe ser corta: el error, no las rutas de los adjuntos.
+    trace: process.env.CI ? "off" : "retain-on-failure",
+    screenshot: process.env.CI ? "off" : "only-on-failure",
+  },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
+  webServer: {
+    command: "node scripts/preview.mjs",
+    url: "http://localhost:3100/api/health",
+    reuseExistingServer: true,
+    timeout: 900_000,
+    stdout: "pipe",
+  },
+});

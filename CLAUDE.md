@@ -8,6 +8,17 @@ Plantilla de UpTech Solutions para construir apps. Lee el código antes que este
 - Los hooks de `.claude/settings.json` ejecutan lint al editar, el check al completar una tarea y al terminar la sesión. Si un hook te bloquea, arregla la causa; no edites el hook para que pase.
 - Las specs viven en `specs/`. Si cambia el comportamiento, cambia primero la spec.
 
+## Flujo de una app
+`/interview` → Claude Design (design system y pantallas) → `node scripts/new-app.mjs web-supabase` → `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` → `/speckit-converge`. La constitución está en `.specify/memory/constitution.md`; las plantillas de UpTech, en `presets/uptech/` (se reinstalan con `specify preset add --dev ./presets/uptech`).
+
+## Operación: hazlo tú, no se lo pidas a la persona
+- Crear la app: `node scripts/new-app.mjs web-supabase` y `npm install`.
+- Desarrollo: `npm run dev` arranca Docker Desktop si hace falta, Supabase local, escribe `.env.local` y levanta la app en http://localhost:3000. Lánzalo en segundo plano.
+- Producción local: `npm run preview` construye la imagen Docker de producción y la sirve en http://localhost:3100. `npm run preview:down` la detiene.
+- Pruebas: `npm run e2e` (contra la preview), `npm run test:db` (RLS). `node scripts/check.mjs --prod` lo ejecuta todo.
+- Los enlaces de login locales llegan a Mailpit (la URL la imprime `npm run setup`).
+- Revisión: agente `reviewer`. Publicar: `/ship`.
+
 ## Límites
 - Nunca leas `.env*` ni credenciales. Los secretos van en `.env` local (ignorado) o en el gestor de secretos del entorno.
 - Nada toca producción desde una sesión: ni bases de datos, ni deploys, ni MCPs con escritura.

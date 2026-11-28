@@ -12,3 +12,7 @@ __pycache__/
 supabase/.temp/
 playwright-report/
 test-results/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+*.pem
