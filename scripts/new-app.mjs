@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Crea la app a partir de un kit, de forma determinista.
 // Uso: node scripts/new-app.mjs web-supabase [carpeta-destino]   (por defecto: la raíz del repo)
-import { cpSync, existsSync, readdirSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,6 +22,8 @@ cpSync(join(root, "kits", kit), target, {
   recursive: true,
   filter: (src) => !src.split(/[\\/]/).some((part) => skip.has(part)),
 });
+// Si la app se crea en la raíz, el repo deja de ser plantilla: se quitan los kits.
+if (target === resolve(root)) rmSync(join(root, "kits"), { recursive: true, force: true });
 console.log(`App creada desde kits/${kit} en ${target}.
 Siguiente:
   npm install
