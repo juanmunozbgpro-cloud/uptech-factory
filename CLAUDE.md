@@ -17,7 +17,8 @@ Plantilla de UpTech Solutions para construir apps. Lee el código antes que este
 - Producción local: `npm run preview` construye la imagen Docker de producción y la sirve en http://localhost:3100. `npm run preview:down` la detiene.
 - Pruebas: `npm run e2e` (contra la preview), `npm run test:db` (RLS). `node scripts/check.mjs --prod` lo ejecuta todo.
 - Los enlaces de login locales llegan a Mailpit (la URL la imprime `npm run setup`).
-- Revisión: agente `reviewer`. Publicar: `/ship`.
+- Diseño: el handoff de Claude Design va en `design/handoff/`; la marca, en la skill `brand`. Revisión visual: `/design-pass`.
+- Revisión: agente `reviewer`. Publicar: `/ship`. Al final de una sesión con correcciones: `/learn`.
 
 ## Límites
 - Nunca leas `.env*` ni credenciales. Los secretos van en `.env` local (ignorado) o en el gestor de secretos del entorno.

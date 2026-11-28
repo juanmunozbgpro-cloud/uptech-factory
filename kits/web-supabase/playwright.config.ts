@@ -16,7 +16,8 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: {
+  // Si E2E_BASE_URL apunta a otra app (p. ej. `npm run dev`), no se levanta la preview.
+  webServer: process.env.E2E_BASE_URL ? undefined : {
     command: "node scripts/preview.mjs",
     url: "http://localhost:3100/api/health",
     reuseExistingServer: true,

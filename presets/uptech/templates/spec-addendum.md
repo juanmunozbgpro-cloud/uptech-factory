@@ -1,7 +1,7 @@
 
 ## Diseño *(mandatory si hay interfaz)*
 
-- **Fuente**: [prototipo de Claude Design / tokens en design/tokens / ninguno]
+- **Fuente**: handoff de Claude Design en `design/handoff/` (marca en la skill `brand`)
 - **Pantallas**: [lista de pantallas y qué historia cubre cada una]
 - **Estados por pantalla**: vacío, carga, error y éxito descritos
 - **Navegación**: [cómo se llega a cada pantalla]
