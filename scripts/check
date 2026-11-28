@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Juez único del proyecto. Mismo comando en local, en hooks y en CI.
+# Uso: scripts/check          comprobaciones rápidas
+#      scripts/check --prod   + build de producción y auditoría de dependencias
+# Imprime solo lo que falla (ahorra tokens). Exit 1 si algo falla.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+PROD=false; [ "${1:-}" = "--prod" ] && PROD=true
+failed=0
+
+step() { # step <nombre> <comando...>
+  local name=$1; shift
+  local out
+  if out=$("$@" 2>&1); then
+    echo "ok    $name"
+  else
+    echo "FAIL  $name"
+    echo "$out" | tail -n 25 | sed 's/^/      /'
+    failed=1
+  fi
+}
+
+has_script() { [ -f package.json ] && jq -e --arg s "$1" '.scripts[$s]' package.json >/dev/null 2>&1; }
+
+# 1. Secretos (siempre)
+if command -v gitleaks >/dev/null; then
+  step secrets gitleaks detect --no-banner --redact -q
+else
+  echo "skip  secrets (instala gitleaks)"
+fi
+
+# 2. Hooks y scripts de la plantilla
+if command -v shellcheck >/dev/null; then
+  step shell shellcheck scripts/check .claude/hooks/*.sh
+fi
+
+# 3. Node / TypeScript (si el kit lo instaló)
+for s in typecheck lint test; do
+  has_script "$s" && step "$s" npm run -s "$s"
+done
+
+# 4. Python (si existe)
+if [ -f pyproject.toml ]; then
+  command -v ruff >/dev/null && step ruff ruff check .
+  command -v pytest >/dev/null && step pytest pytest -q
+fi
+
+# 5. Producción
+if $PROD; then
+  has_script build && step build npm run -s build
+  [ -f package-lock.json ] && step audit npm audit --omit=dev --audit-level=high
+  has_script e2e && step e2e npm run -s e2e
+fi
+
+[ $failed -eq 0 ] && echo "check: todo en verde" || echo "check: hay fallos"
+exit $failed
