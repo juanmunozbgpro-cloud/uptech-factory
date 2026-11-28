@@ -5,11 +5,12 @@ export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? "github" : "list",
+  reporter: process.env.CI ? "line" : "list",
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3100",
-    trace: "retain-on-failure",
-    screenshot: "only-on-failure",
+    // En CI la salida debe ser corta: el error, no las rutas de los adjuntos.
+    trace: process.env.CI ? "off" : "retain-on-failure",
+    screenshot: process.env.CI ? "off" : "only-on-failure",
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
