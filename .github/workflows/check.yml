@@ -8,6 +8,7 @@ permissions:
   contents: read
 
 jobs:
+  # Comprueba el repo tal como está (plantilla o app ya creada).
   check:
     runs-on: ubuntu-latest
     steps:
@@ -18,9 +19,38 @@ jobs:
         with:
           node-version: 22
       - name: Install gitleaks
-        run: |
-          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | sudo tar -xz -C /usr/local/bin gitleaks
+        run: curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | sudo tar -xz -C /usr/local/bin gitleaks
       - name: Install dependencies
         if: hashFiles('package-lock.json') != ''
         run: npm ci
+      - name: Start local Supabase
+        if: hashFiles('supabase/config.jsonc', 'supabase/config.toml') != ''
+        run: .github/scripts/supabase-env.sh
       - run: node scripts/check.mjs --prod
+
+  # Mientras sea plantilla: crea una app desde cada kit y la comprueba entera.
+  kits:
+    if: hashFiles('kits/*/package.json') != ''
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        kit: [web-supabase]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create app from kit
+        run: |
+          mkdir -p /tmp/app
+          node scripts/new-app.mjs ${{ matrix.kit }} /tmp/app
+          cp -r scripts .github /tmp/app/
+      - name: Install dependencies
+        working-directory: /tmp/app
+        run: npm ci
+      - name: Start local Supabase
+        working-directory: /tmp/app
+        run: .github/scripts/supabase-env.sh
+      - name: Check
+        working-directory: /tmp/app
+        run: node scripts/check.mjs --prod

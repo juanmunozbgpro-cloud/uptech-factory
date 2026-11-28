@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Juez único del proyecto. Mismo comando en local (Windows/Mac/Linux), en hooks y en CI.
 // Uso: node scripts/check.mjs          comprobaciones rápidas
-//      node scripts/check.mjs --prod   + build, auditoría de dependencias y e2e
+//      node scripts/check.mjs --prod   + build, auditoría, pruebas de base de datos (RLS) y e2e
 // Imprime solo lo que falla (ahorra tokens). Exit 1 si algo falla.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -53,6 +53,7 @@ if (prod) {
   if (scripts.build) npm("build");
   if (existsSync(join(root, "package-lock.json")))
     step("audit", "npm", ["audit", "--omit=dev", "--audit-level=high"]);
+  if (scripts["test:db"]) npm("test:db");
   if (scripts.e2e) npm("e2e");
 }
 
