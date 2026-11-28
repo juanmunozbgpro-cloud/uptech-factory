@@ -9,7 +9,7 @@ Plantilla de UpTech Solutions para construir apps. Lee el código antes que este
 - Las specs viven en `specs/`. Si cambia el comportamiento, cambia primero la spec.
 
 ## Flujo de una app
-`/interview` → Claude Design (design system y pantallas) → `node scripts/new-app.mjs web-supabase` → `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` → `/speckit-converge`. La constitución está en `.specify/memory/constitution.md`; las plantillas de UpTech, en `presets/uptech/` (se reinstalan con `specify preset add --dev ./presets/uptech`).
+`/interview` → Claude Design (design system y pantallas) → `node scripts/new-app.mjs web-supabase` → `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement` → `/design-pass` → `/speckit-converge` → `/ship`. La constitución está en `.specify/memory/constitution.md`; las plantillas de UpTech, en `presets/uptech/` (se reinstalan con `specify preset add --dev ./presets/uptech`).
 
 ## Operación: hazlo tú, no se lo pidas a la persona
 - Crear la app: `node scripts/new-app.mjs web-supabase` y `npm install`.
