@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { auditPage } from "./audit";
 import { signIn } from "./auth";
@@ -34,7 +35,7 @@ test("ninguna pantalla se desborda, tapa contenido, pierde contraste ni da error
       errors.length = 0;
       for (const p of await auditPage(page)) problems.push(`${s.name} @${v.name}: ${p}`);
       for (const e of errors) problems.push(`${s.name} @${v.name}: error de consola: ${e.slice(0, 120)}`);
-      await page.screenshot({ path: test.info().outputPath(`../screens/${s.name}-${v.name}.png`), fullPage: true });
+      await page.screenshot({ path: join(test.info().project.outputDir, "screens", `${s.name}-${v.name}.png`), fullPage: true });
     }
   }
   expect(problems.length, `Problemas visuales:\n${problems.join("\n")}`).toBe(0);
