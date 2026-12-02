@@ -5,8 +5,8 @@ export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
-  // En CI, "github" deja cada fallo como anotación del PR, legible sin descargar nada.
-  reporter: process.env.CI ? [["github"], ["line"]] : "list",
+  // "github" anota los fallos en el PR; el resumen final deja el motivo en las últimas líneas.
+  reporter: [[process.env.CI ? "github" : "list"], ["./e2e/summary-reporter.ts"]],
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3100",
     // En CI la salida debe ser corta: el error, no las rutas de los adjuntos.
