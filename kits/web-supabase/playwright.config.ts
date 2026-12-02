@@ -14,9 +14,9 @@ export default defineConfig({
     screenshot: process.env.CI ? "off" : "only-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /screens\.spec/ },
-    { name: "mobile", use: { ...devices["Pixel 7"] }, testIgnore: /screens\.spec/ },
-    { name: "screens", use: { ...devices["Desktop Chrome"] }, testMatch: /screens\.spec/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: /(screens|audit)\.spec/ },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testIgnore: /(screens|audit)\.spec/ },
+    { name: "screens", use: { ...devices["Desktop Chrome"] }, testMatch: /(screens|audit)\.spec/ },
   ],
   // Si E2E_BASE_URL apunta a otra app (p. ej. `npm run dev`), no se levanta la preview.
   webServer: process.env.E2E_BASE_URL ? undefined : {
