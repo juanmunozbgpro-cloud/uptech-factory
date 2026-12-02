@@ -14,7 +14,7 @@ Revisa la conversación y lista cada corrección que hizo la persona ("no uses X
 4. **CLAUDE.md**: solo si no encaja en nada de lo anterior y es algo que el código no muestra. Sección "Trampas conocidas".
 
 Reglas:
-- Una línea por lección, concreta y con el motivo. Nada que el modelo ya haría bien por sí solo.
+- Cada lección en tres partes cortas: **Qué** (la regla), **Por qué** (lo que pasó) y **Prueba** (el check que la hace cumplir, o "sin check" si no se pudo). Nada que el modelo ya haría bien por sí solo.
 - Antes de añadir, busca si ya existe algo parecido y actualízalo en vez de duplicar.
 - Si una lección contradice otra existente, pregunta a la persona cuál vale.
 - No modifiques `scripts/check.mjs`, `.claude/hooks/` ni `.github/workflows/` aquí: propón el cambio para hacerlo aparte.

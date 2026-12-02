@@ -32,3 +32,8 @@ La fuente de verdad son las variables de `src/app/globals.css`. Aquí solo su in
 ## Nunca
 - Colores, tamaños o radios fuera de los tokens.
 - Textos de relleno ("Lorem ipsum", "Click here") en pantallas entregadas.
+- Cara de IA: emojis como iconos (usa SVG del mismo grosor), la misma tarjeta repetida en cada sección, frases genéricas ("lleva tu negocio al siguiente nivel"), degradados morado-azul sin motivo, todo centrado y del mismo tamaño, movimiento que no cuenta nada.
+- Prueba final: si cambias el nombre del producto por otro y nada más se nota, todavía es genérico. Usa datos, nombres y ejemplos concretos de este negocio.
+
+## Vitrina
+Para portadas, landings y demos: `src/components/showcase` (dispositivos con pantalla HTML real y movimiento con medida).

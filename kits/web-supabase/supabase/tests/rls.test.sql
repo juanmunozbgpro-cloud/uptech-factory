@@ -1,7 +1,7 @@
 -- Pruebas de aislamiento entre tenants. Se ejecutan con `npm run test:db` (supabase test db).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(7);
+select plan(9);
 
 -- 1. Ninguna tabla de public sin RLS.
 select is(
@@ -40,7 +40,14 @@ select throws_ok(
   '42501', null, 'B no puede unirse a la organización de A'
 );
 
--- 7. Anónimo no ve nada.
+-- 7-8. B intenta modificar y borrar el proyecto de A: se comprueba el DATO, no solo la respuesta.
+update public.projects set name = 'hackeado' where org_id = :'org_a';
+delete from public.projects where org_id = :'org_a';
+set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}';
+select is((select name from public.projects where org_id = :'org_a'), 'Proyecto A', 'B no pudo cambiar el proyecto de A');
+select is((select count(*)::int from public.projects where org_id = :'org_a'), 1, 'B no pudo borrar el proyecto de A');
+
+-- 9. Anónimo no ve nada.
 set local role anon;
 select is((select count(*)::int from public.projects), 0, 'anon no ve proyectos');
 
