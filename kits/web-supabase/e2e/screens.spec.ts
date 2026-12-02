@@ -37,5 +37,5 @@ test("ninguna pantalla se desborda, tapa contenido, pierde contraste ni da error
       await page.screenshot({ path: test.info().outputPath(`../screens/${s.name}-${v.name}.png`), fullPage: true });
     }
   }
-  expect(problems, problems.join("\n")).toEqual([]);
+  expect(problems.length, `Problemas visuales:\n${problems.join("\n")}`).toBe(0);
 });
