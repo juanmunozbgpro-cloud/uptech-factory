@@ -1,0 +1,57 @@
+/* Vitrina: maquetas de dispositivos con pantalla HTML real y movimiento con medida.
+   Todo queda quieto con prefers-reduced-motion. Nada entra de lado (no provoca desborde en móvil). */
+
+.device-phone {
+  --w: min(280px, 72vw);
+  width: var(--w);
+  aspect-ratio: 9 / 19.5;
+  border-radius: calc(var(--w) * 0.16);
+  padding: calc(var(--w) * 0.035);
+  background: #111;
+  box-shadow: 0 0 0 2px #2a2a2a, 0 30px 60px -20px rgb(0 0 0 / 0.45);
+  container-type: inline-size;
+}
+.device-laptop {
+  width: min(720px, 100%);
+  container-type: inline-size;
+}
+.device-laptop-lid {
+  aspect-ratio: 16 / 10;
+  border-radius: 1.6cqw 1.6cqw 0 0;
+  padding: 1.6cqw;
+  background: #111;
+  box-shadow: 0 0 0 2px #2a2a2a;
+}
+.device-laptop-base {
+  height: 2.2cqw;
+  margin: 0 -6%;
+  border-radius: 0 0 2cqw 2cqw;
+  background: linear-gradient(#d4d4d8, #a1a1aa);
+}
+.device-screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--background);
+  color: var(--foreground);
+}
+.device-phone .device-screen { border-radius: calc(var(--w) * 0.13); }
+
+/* Aparece al entrar en pantalla: sube y se aclara. */
+[data-reveal] { transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+[data-reveal="hidden"] { opacity: 0; transform: translateY(24px); }
+
+/* Inclinación hacia el puntero (solo con ratón). */
+[data-tilt] { transition: transform 200ms ease-out; transform-style: preserve-3d; will-change: transform; }
+
+/* Flota despacio. */
+[data-float] { animation: showcase-float 6s ease-in-out infinite; }
+@keyframes showcase-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-tilt], [data-float] { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+}

@@ -13,8 +13,11 @@ Comparas lo construido con el diseño de Claude Design y lo corriges. Ejecuta to
 - Marca: skill `brand`. Si el handoff trae tokens nuevos, pásalos primero a `src/app/globals.css` (variables + `@theme`) y actualiza `brand`; nunca colores sueltos en componentes.
 - Si la skill `modern-web-guidance` está instalada, consúltala para diálogos, formularios, tablas, accesibilidad y rendimiento antes de escribir soluciones propias.
 
-## 2. Capturas
-Con la app levantada (`npm run dev` en segundo plano), escribe o actualiza `e2e/screens.spec.ts` para que recorra cada pantalla de la spec y guarde `specs/<feature>/evidence/<pantalla>-<desktop|mobile>.png` en los estados con datos, vacío y error cuando aplique. Ejecuta `npx playwright test e2e/screens.spec.ts` con `E2E_BASE_URL=http://localhost:3000`.
+## 2. Auditoría y capturas
+1. Añade a `e2e/routes.ts` cada pantalla de la feature, con un `prepare` para sus estados (vacío, con datos difíciles: textos larguísimos, correos sin espacios, sin foto, muchas filas).
+2. Con la app levantada (`npm run dev` en segundo plano): `E2E_BASE_URL=http://localhost:3000 npx playwright test --project=screens`. Mide cada pantalla a 320, 375, 1440 y en oscuro: desborde, elementos que tapan, contraste y errores de consola. Lo que reporte se arregla; no se silencia (`data-contrast-ok` solo para texto sobre imagen ya revisado a ojo).
+3. Copia las capturas de `test-results/screens/` a `specs/<feature>/evidence/`.
+4. `node scripts/guard.mjs --slop`: revisa cada aviso de "cara de IA".
 
 ## 3. Comparación
 Mira cada captura junto a la pantalla del handoff y anota diferencias concretas: jerarquía, espaciado, tipografía, color, alineación, iconos, textos, estados que faltan. Revisa además:

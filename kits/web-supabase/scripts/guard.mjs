@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Guardas deterministas de seguridad. No necesitan Docker ni base de datos.
 // Cada regla imprime el archivo y qué usar en su lugar.
+// Uso: node scripts/guard.mjs          reglas de seguridad (fallan el check)
+//      node scripts/guard.mjs --slop   avisos de "cara de IA" en la interfaz (no fallan; los revisa /design-pass)
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -14,6 +16,27 @@ const walk = (dir) =>
 const rel = (p) => relative(root, p).replaceAll("\\", "/");
 
 const src = existsSync(join(root, "src")) ? walk(join(root, "src")).filter((f) => /\.(m?[jt]sx?)$/.test(f)) : [];
+// Un verde que no midió nada es un error.
+if (!src.length) {
+  console.error("guard: no encontró archivos en src/ que revisar");
+  process.exit(1);
+}
+
+if (process.argv.includes("--slop")) {
+  // Avisos, no errores: el juicio final es de quien mira las capturas.
+  const EMOJI = /\p{Extended_Pictographic}/u;
+  const GENERIC = /siguiente nivel|soluciones innovadoras|potencia tu|lleva tu negocio|sin esfuerzo|en el mundo actual|revoluciona|next level|seamless|unlock the power|elevate your|cutting-edge/i;
+  const warnings = [];
+  for (const file of src.filter((f) => f.endsWith(".tsx"))) {
+    readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      if (/^\s*(\/\/|\*)/.test(line)) return;
+      if (EMOJI.test(line)) warnings.push(`${rel(file)}:${i + 1}: emoji en la interfaz; si hace de icono, usa un SVG del sistema de iconos.`);
+      if (GENERIC.test(line)) warnings.push(`${rel(file)}:${i + 1}: frase genérica de IA; escribe algo concreto de este negocio.`);
+    });
+  }
+  console.log(warnings.length ? warnings.join("\n") : "slop: sin avisos");
+  process.exit(0);
+}
 for (const file of src) {
   const code = readFileSync(file, "utf8");
   const r = rel(file);

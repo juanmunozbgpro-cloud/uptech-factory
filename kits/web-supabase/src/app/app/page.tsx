@@ -15,7 +15,7 @@ async function Dashboard() {
 
   return (
     <>
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">Tus organizaciones</h1>
         <form action={signOut}>
           <button className="text-sm text-muted underline">Salir ({user.email})</button>
@@ -33,7 +33,7 @@ async function Dashboard() {
           <form action={createProject} className="flex gap-2">
             <input type="hidden" name="orgId" value={org.id} />
             <input name="name" required maxLength={120} placeholder="Nuevo proyecto"
-              className="flex-1 rounded-md border border-border bg-transparent px-3 py-1.5 text-sm" />
+              className="min-w-0 flex-1 rounded-md border border-border bg-transparent px-3 py-1.5 text-sm" />
             <button className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground">Añadir</button>
           </form>
         </section>
@@ -41,7 +41,7 @@ async function Dashboard() {
 
       <form action={createOrganization} className="flex gap-2">
         <input name="name" required maxLength={120} placeholder="Nueva organización"
-          className="flex-1 rounded-md border border-border bg-transparent px-3 py-2" />
+          className="min-w-0 flex-1 rounded-md border border-border bg-transparent px-3 py-2" />
         <button className="rounded-md bg-primary px-4 py-2 text-primary-foreground">Crear</button>
       </form>
     </>
