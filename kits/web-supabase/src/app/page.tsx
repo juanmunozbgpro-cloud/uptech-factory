@@ -22,7 +22,7 @@ export default function Home() {
             <DevicePhone label="La app en un celular: lista de organizaciones con sus proyectos">
               <div className="flex h-full flex-col gap-[4cqw] p-[7cqw] text-[5cqw]">
                 <p className="text-[7cqw] font-semibold">Organizaciones</p>
-                {["Clínica Norte", "Clínica Centro", "Sede Sur"].map((name, i) => (
+                {["Organización Norte", "Organización Centro", "Organización Sur"].map((name, i) => (
                   <div key={name} className="rounded-md border border-border p-[4cqw]">
                     <p className="font-medium">{name}</p>
                     <p className="text-muted">{3 - i} proyectos</p>

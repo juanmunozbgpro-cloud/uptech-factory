@@ -18,6 +18,12 @@
 - [Qué podría hacer un usuario malintencionado y qué lo impide]
 - [Límites: tamaño de archivos, rate limits, validaciones]
 
+## Funciones agénticas *(mandatory si una IA actúa)*
+
+- **Pasos**: [paso — código / agente / persona — autonomía: sugiere / actúa con aprobación / actúa sola con auditoría]
+- **Herramientas**: [nombre — qué cambia y dónde — reversible sí/no — quién la aprueba]
+- **Cómo sabremos que funcionó**: [métrica observable y umbral; casos de evaluación]
+
 ## Integraciones y módulos opcionales
 
 - **APIs / MCP externos**: [servicio — para qué — dónde vive su credencial]

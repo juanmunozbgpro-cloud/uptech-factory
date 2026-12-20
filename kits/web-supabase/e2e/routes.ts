@@ -4,7 +4,7 @@ import type { Page } from "@playwright/test";
 
 export type Screen = { name: string; path: string; auth?: boolean; prepare?: (page: Page) => Promise<void> };
 
-const LONG = "Clínica Odontológica y Estética Integral Doctora María Fernanda de los Ángeles Rodríguez-Villaseñor";
+const LONG = "Organización Internacional de Servicios Profesionales Integrales Hernández-Villaseñor y Asociados de América Latina";
 
 export const screens: Screen[] = [
   { name: "portada", path: "/" },

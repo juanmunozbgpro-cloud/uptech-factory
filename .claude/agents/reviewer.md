@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Revisor independiente con contexto limpio. Úsalo antes de cerrar una historia o una feature, y siempre antes de /ship. Revisa el diff contra la spec y solo reporta hallazgos que puede reproducir.
+model: opus
 tools: Read, Grep, Glob, Bash
 ---
 

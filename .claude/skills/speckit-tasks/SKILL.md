@@ -89,7 +89,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Clear file paths for each task
    - Dependencies section showing story completion order
    - Parallel execution examples per story
-   - Implementation strategy section (MVP first, incremental delivery)
+   - Implementation strategy section (first complete delivery, then increments)
 
 ## Mandatory Post-Execution Hooks
 
@@ -133,7 +133,7 @@ Output path to generated tasks.md and summary:
 - Task count per user story
 - Parallel opportunities identified
 - Independent test criteria for each story
-- Suggested MVP scope (typically just User Story 1)
+- Suggested first-delivery scope (typically just User Story 1)
 - Format validation: Confirm ALL tasks follow the checklist format (checkbox, ID, labels, file paths)
 
 Context for task generation: $ARGUMENTS
@@ -220,4 +220,4 @@ Every task MUST strictly follow this format:
 
 - [ ] tasks.md generated with all phases, task IDs, and file paths
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
-- [ ] Completion reported to user with task count, story breakdown, and MVP scope
+- [ ] Completion reported to user with task count, story breakdown, and first-delivery scope
