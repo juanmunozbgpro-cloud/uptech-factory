@@ -1,6 +1,6 @@
 # Vitrina
 
-Para landings, demos y videos: maquetas de dispositivos con la pantalla en HTML real y movimiento con medida.
+Para landings, presentaciones y videos: maquetas de dispositivos con la pantalla en HTML real y movimiento con medida.
 
 - `DevicePhone`, `DeviceLaptop` (`devices.tsx`): la pantalla es HTML con los tokens de la app, no una captura.
 - `Reveal`, `Tilt`, `Float` (`motion.tsx`): aparecer al entrar, inclinarse hacia el ratón, flotar.

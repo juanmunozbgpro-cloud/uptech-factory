@@ -36,4 +36,4 @@ La fuente de verdad son las variables de `src/app/globals.css`. Aquí solo su in
 - Prueba final: si cambias el nombre del producto por otro y nada más se nota, todavía es genérico. Usa datos, nombres y ejemplos concretos de este negocio.
 
 ## Vitrina
-Para portadas, landings y demos: `src/components/showcase` (dispositivos con pantalla HTML real y movimiento con medida).
+Para portadas, landings y presentaciones: `src/components/showcase` (dispositivos con pantalla HTML real y movimiento con medida).

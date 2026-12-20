@@ -1,35 +1,41 @@
-# Ejemplo de spec (nivel de referencia)
+# Plantilla de referencia de una spec
 
-Extracto de una spec bien hecha con las plantillas de UpTech. Úsalo como referencia de precisión, no de contenido.
+Marca el nivel de precisión esperado. Sustituye cada `[...]`; lo que sobre, se borra.
 
-## User Story 1 — Confirmar cita desde el recordatorio (Priority: P1)
+## User Story 1 — [Resultado que consigue la persona] (Priority: P1)
 
-Un paciente recibe un SMS 24 h antes con un enlace y confirma o cancela su cita sin iniciar sesión.
+[Quién] [hace qué] [con qué punto de partida y qué resultado observable].
 
-**Why this priority**: es el resultado central del producto; sin esto no baja la tasa de ausencias.
+**Why this priority**: [qué resultado del producto depende de esta historia].
 
-**Independent Test**: crear una cita para mañana, ejecutar el envío y abrir el enlace del mensaje en un móvil.
+**Independent Test**: [pasos exactos para probarla sola, con datos concretos].
 
 **Acceptance Scenarios**:
-1. **Given** una cita pendiente para mañana, **When** el paciente abre el enlace y pulsa "Confirmar", **Then** la cita pasa a "confirmada" y ve un mensaje con fecha, hora y dirección.
-2. **Given** un enlace ya usado o caducado (más de 48 h), **When** se abre, **Then** se muestra "Este enlace ya no es válido, llama a la clínica" con el teléfono, sin datos de la cita.
-3. **Given** un enlace de la clínica A, **When** se modifica el identificador en la URL, **Then** no se muestra ninguna cita (el token no es adivinable y está ligado a una sola cita).
+1. **Given** [estado inicial concreto], **When** [acción], **Then** [resultado observable con el texto o valor exacto].
+2. **Given** [caso límite: caducado, repetido, sin permiso], **When** [acción], **Then** [qué se muestra y qué NO se revela].
+3. **Given** [datos de otra organización o usuario], **When** [se intenta acceder], **Then** [no se ve nada y se explica por qué].
 
 ## Diseño
 - **Fuente**: handoff de Claude Design en `design/handoff/` (marca en la skill `brand`)
-- **Pantallas**: Confirmación (móvil) → US1; Agenda (escritorio) → US2
-- **Estados por pantalla**: Confirmación — cargando, confirmada, cancelada, enlace no válido. Agenda — sin citas, con citas, error al cargar.
-- **Navegación**: Confirmación es pública por enlace; Agenda en /app/agenda desde el menú lateral.
+- **Pantallas**: [pantalla] → US1
+- **Estados por pantalla**: [pantalla] — cargando, vacío, error, éxito
+- **Navegación**: [cómo se llega a cada pantalla]
 
 ## Datos y acceso
-- **Entidades**: cita (clínica, paciente, fecha, estado) · recordatorio (cita, canal, token_hash, enviado_en, caduca_en)
-- **Tenancy**: por clínica, con RLS. El paciente no tiene cuenta: accede solo a su cita mediante el token.
-- **Roles**: recepción — ver y editar citas de su clínica; admin — además ajustes y usuarios.
-- **Datos sensibles**: teléfono del paciente; el token se guarda como hash.
+- **Entidades**: [entidad (campos clave)] · [entidad (campos clave)]
+- **Tenancy**: [por organización / por usuario / pública], con RLS
+- **Roles**: [rol] — [qué puede]; [rol] — [qué puede]
+- **Datos sensibles**: [campos y cómo se protegen]
 
 ## Seguridad y abuso
-- Tokens de 128 bits, un solo uso, caducan a las 48 h; se guarda su hash, nunca el token.
-- Rate limit de 10 intentos por minuto por IP en la ruta pública.
+- [Amenaza concreta y la medida que la impide, con su límite numérico]
+
+## Funciones agénticas *(solo si una IA actúa)*
+- **Paso** [nombre]: [código / agente / persona] · autonomía [sugiere / actúa con aprobación / actúa sola con auditoría]
+- **Herramientas**: [herramienta — qué cambia en qué sistema — reversible sí/no]
+
+## Cómo sabremos que funcionó
+- [Métrica observable y umbral, p. ej. "el flujo completo grabado pasa 10 de 10 veces"]
 
 ## Fuera de alcance / Futuro
-- Reprogramar desde el enlace (solo confirmar o cancelar en esta versión).
+- [Lo que no se hace ahora]

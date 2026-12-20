@@ -8,13 +8,13 @@ test("una persona entra, crea su organización y un proyecto", async ({ page }, 
   await signIn(page, email);
   await expect(page.getByText("Aún no tienes organizaciones")).toBeVisible();
 
-  await page.getByPlaceholder("Nueva organización").fill("Clínica Demo");
+  await page.getByPlaceholder("Nueva organización").fill("Organización de prueba");
   await page.getByRole("button", { name: "Crear" }).click();
-  await expect(page.getByRole("heading", { name: "Clínica Demo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Organización de prueba" })).toBeVisible();
 
-  await page.getByPlaceholder("Nuevo proyecto").fill("Red planta baja");
+  await page.getByPlaceholder("Nuevo proyecto").fill("Proyecto de prueba");
   await page.getByRole("button", { name: "Añadir" }).click();
-  await expect(page.getByText("Red planta baja")).toBeVisible();
+  await expect(page.getByText("Proyecto de prueba")).toBeVisible();
 
   await page.screenshot({ path: info.outputPath("app.png"), fullPage: true });
 });

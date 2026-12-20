@@ -1,46 +1,44 @@
-# Brief — Recordatorios de citas para clínicas (ejemplo de referencia)
+# Plantilla de referencia de un brief
+
+Marca el nivel y el formato esperados, no el contenido. Cada sección: concreta, medible, sin relleno.
 
 ## Problema y resultado
-Las clínicas pierden entre el 10 y el 20 % de las citas por ausencias. Hoy recepción llama a mano a cada paciente el día anterior. Resultado esperado: menos ausencias y recepción sin llamadas de confirmación; se mide comparando ausencias por mes antes y después.
+[Qué duele hoy, a quién, con qué frecuencia o coste.] Resultado esperado: [cambio observable] y cómo se mide: [métrica, antes y después].
 
 ## Personas y roles
-- **Recepción** (usa la app a diario): ve la agenda, envía y revisa confirmaciones.
-- **Administrador de la clínica**: configura horarios, plantillas de mensajes y usuarios.
-- **Paciente** (no entra a la app): recibe el recordatorio y confirma o cancela desde un enlace.
+- **[Rol]** (uso diario / ocasional / sin cuenta): [qué ve y qué hace].
 
-## Modo
-Build: va a usarse en una clínica real tras la demo.
+## Alcance
+[Qué datos reales y qué sistemas externos toca desde el primer día.] La calidad es siempre la de producción; el alcance es lo que cambia.
 
 ## Flujos principales
-1. Recepción ve la agenda del día siguiente con el estado de confirmación de cada cita.
-2. La app envía recordatorios automáticos 24 h antes; el paciente confirma o cancela con un clic.
-3. Recepción ve las cancelaciones y libera el hueco.
-4. El administrador edita la plantilla del mensaje y la hora de envío.
+1. [Recorrido de principio a fin, por orden de importancia.]
 
 ## Datos
-- Entidades: clínica, usuario, paciente, cita, recordatorio (estado: pendiente / enviado / confirmado / cancelado).
-- Multitenant por clínica: nadie ve datos de otra clínica.
-- Sensibles: nombre y teléfono del paciente. Nada clínico (motivo de la cita no se guarda).
+- Entidades: [lista y estados].
+- Tenancy: [por organización / usuario / pública]. Aislamiento: [quién no debe ver qué].
+- Sensibles: [campos y qué NO se guarda].
 
 ## Integraciones
-- Envío de SMS/WhatsApp (proveedor a decidir en el plan; credencial solo en servidor).
-- Importación de citas por CSV en la primera versión; integración con software de agenda, más adelante.
+- [Servicio — para qué — dónde vive la credencial.]
+
+## Funciones agénticas *(si una IA actúa)*
+- [Paso — código / agente / persona — nivel de autonomía — cómo se audita.]
 
 ## Marca y diseño
-Sin branding propio: se crea un design system sobrio, cálido y muy legible (recepción lo usa con prisa). Referencias: Linear (densidad), Calendly (claridad).
+[Branding existente o design system a crear; referencias; tono.]
 
 ## Módulos opcionales
-Panel admin: no. La configuración cabe en una pantalla de ajustes.
+[Panel admin, uso de IA, logs: sí/no y por qué.]
 
 ## Restricciones
-Español e inglés. Recepción usa escritorio; el paciente, móvil. Demo lista en 2 semanas.
+[Plazo, dispositivos, idiomas, cumplimiento, hosting.]
 
 ## Fuera de alcance
-Pagos, historial clínico, recordatorios por correo, app móvil nativa.
+[Lo que no se hará ahora.]
 
 ## Decisiones tomadas en la entrevista
-- No se guarda el motivo de la cita: evita datos de salud y simplifica el cumplimiento.
-- CSV antes que integraciones: valida el producto sin depender de terceros.
+- [Decisión y su razón.]
 
 ## Preguntas abiertas
-- ¿Qué proveedor de mensajería ya usan las clínicas objetivo?
+- [Lo que sigue sin respuesta.]

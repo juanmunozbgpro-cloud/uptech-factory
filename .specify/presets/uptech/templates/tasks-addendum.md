@@ -11,6 +11,7 @@
 **Cada tarea** termina con `node scripts/check.mjs` en verde. Si falla, se corrige antes de marcarla completada (el hook lo impide de todos modos).
 
 **Fase final (Polish)** incluye siempre:
-- Datos de demostración realistas (seed), incluidos los difíciles (textos larguísimos, sin foto, cientos de filas); cada pantalla en `e2e/routes.ts` y `/design-pass` en verde
+- Datos de prueba realistas (seed), incluidos los difíciles (textos larguísimos, sin foto, cientos de filas); cada pantalla en `e2e/routes.ts` y `/design-pass` en verde
+- Si hay agentes: evaluación repetible en verde y traza de cada acción comprobada
 - `node scripts/check.mjs --prod` en verde
 - Revisión por un agente de contexto limpio, que solo reporta hallazgos reproducibles

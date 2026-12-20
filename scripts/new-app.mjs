@@ -17,11 +17,19 @@ if (existsSync(join(target, "package.json"))) {
   console.error(`Ya existe ${join(target, "package.json")}: este destino ya tiene una app.`);
   process.exit(1);
 }
+// Si el destino ya tiene AGENTS.md (reglas del workspace), el del kit se añade al final en vez de sustituirlo.
+const agentsPath = join(target, "AGENTS.md");
+const ownAgents = existsSync(agentsPath) ? readFileSync(agentsPath, "utf8") : null;
 const skip = new Set(["node_modules", ".next", "next-env.d.ts", "tsconfig.tsbuildinfo"]);
 cpSync(join(root, "kits", kit), target, {
   recursive: true,
   filter: (src) => !src.split(/[\\/]/).some((part) => skip.has(part)),
 });
+if (ownAgents !== null) {
+  const kitAgents = join(root, "kits", kit, "AGENTS.md");
+  const extra = existsSync(kitAgents) ? readFileSync(kitAgents, "utf8") : "";
+  writeFileSync(agentsPath, `${ownAgents.trimEnd()}\n\n${extra}`);
+}
 // Un project_id único por app evita choques si corren varias apps con Supabase a la vez.
 const cfg = join(target, "supabase", "config.jsonc");
 if (existsSync(cfg)) {

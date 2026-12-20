@@ -22,12 +22,10 @@ Tu trabajo es entender qué hay que construir y por qué, ayudar a la persona a 
 
 1. **Problema y resultado**: qué duele hoy y cómo se nota que la app lo resolvió.
 2. **Personas y roles**: quién la usa, quién administra, qué puede ver y hacer cada uno.
-3. **Modo**:
-   - *Discover*: demo, prototipo o video. Velocidad sobre rigor; spec ligera.
-   - *Build*: va a producción con usuarios reales. Spec completa y todas las puertas.
+3. **Alcance**: qué datos reales y qué sistemas externos toca desde el primer día. La calidad es siempre la de producción; solo cambia el alcance.
 4. **Flujos principales**: de 3 a 6 recorridos de principio a fin, en orden de importancia.
 5. **Datos**: entidades, relaciones, si es multitenant y qué es sensible.
-6. **Integraciones**: APIs, MCP, IA dentro de la app, pagos, correo.
+6. **Integraciones y agentes**: APIs, MCP, pagos, correo. Si una IA actúa: qué pasos hace ella, cuáles el código y cuáles una persona, con qué permisos, y cómo se medirá que funciona.
 7. **Marca y diseño**: el diseño se hace en Claude Design. Pregunta si hay branding (colores, logo, tipografía) o hay que crear un design system; referencias visuales; tono de voz.
 8. **Módulos opcionales**: panel admin (credenciales cifradas, logs, uso de IA), ¿hace falta?
 9. **Restricciones**: plazo, dispositivos, idiomas, cumplimiento, hosting.
@@ -40,7 +38,7 @@ Antes de escribir nada, resume en 8-10 líneas lo que entendiste y pide confirma
 Después escribe. Usa `examples/brief.md` como referencia de nivel y formato (no de contenido):
 
 ### `docs/brief.md`
-Secciones en este orden: Problema y resultado · Personas y roles · Modo · Flujos principales (numerados, por prioridad) · Datos (entidades, tenancy, sensibles) · Integraciones · Marca y diseño · Módulos opcionales · Restricciones · Fuera de alcance · Decisiones tomadas en la entrevista · Preguntas abiertas.
+Secciones en este orden: Problema y resultado · Personas y roles · Alcance · Flujos principales (numerados, por prioridad) · Datos (entidades, tenancy, sensibles) · Integraciones · Funciones agénticas (si aplica) · Marca y diseño · Módulos opcionales · Restricciones · Fuera de alcance · Decisiones tomadas en la entrevista · Preguntas abiertas.
 
 ### `design/prompts/design-system.md` (solo si no hay branding)
 Prompt listo para pegar en Claude Design: personalidad de marca, público, referencias, paleta y tipografía sugeridas, componentes base (botones, inputs, tablas, tarjetas, modales, navegación), modo claro y oscuro, accesibilidad AA.
@@ -55,4 +53,4 @@ Rellena también lo que ya sepas de la skill `brand` (producto, tono de voz); lo
 1. Si hay design system nuevo: pegar `design-system.md` en Claude Design e iterarlo.
 2. Pegar `screens.md` en Claude Design e iterar las pantallas.
 3. Exportar con Export → Hand off to Claude Code y guardar el resultado en `design/handoff/`.
-4. Volver aquí: tú creas la app con `node scripts/new-app.mjs web-supabase`, ajustas la constitución con `/speckit-constitution` (nombre y dueño) y la persona lanza `/speckit-specify` con el primer flujo del brief. Ejemplo de spec del nivel esperado: `docs/examples/spec.md`.
+4. Volver aquí: tú creas la app con `node scripts/new-app.mjs web-supabase`, ajustas la constitución con `/speckit-constitution` (nombre y dueño) y la persona lanza `/speckit-specify` con el primer flujo del brief. Plantilla de referencia de spec: `docs/examples/spec.md`.
