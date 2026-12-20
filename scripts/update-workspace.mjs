@@ -37,5 +37,12 @@ for (const rel of owned) {
     }
   }
 }
+// El .mcp.json se añade solo si falta: una vez creado, es de la app.
+const mcp = join(source, "kits", "web-supabase", ".mcp.json");
+if (existsSync(mcp) && !existsSync(join(app, ".mcp.json"))) {
+  changed++;
+  console.log("nuevo   .mcp.json");
+  if (apply) cpSync(mcp, join(app, ".mcp.json"));
+}
 console.log(changed === 0 ? "El workspace ya está al día." : apply ? `${changed} archivos actualizados. Revisa con git diff y ejecuta node scripts/check.mjs.` : `${changed} archivos cambiarían. Usa --apply para copiarlos.`);
 console.log("Aparte, con Claude: fusionar CLAUDE.md/AGENTS.md y .specify/memory/constitution.md con los de la fábrica, conservando lo propio de la app.");

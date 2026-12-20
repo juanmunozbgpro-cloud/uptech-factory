@@ -31,4 +31,4 @@ Node 22+, Git, Docker Desktop, gitleaks y uv. En Windows funciona con Claude Cod
 - `scripts/check.mjs`: la definición de "terminado", igual en local y en CI.
 
 ## Actualizar una app ya creada
-Cada app es una copia: no se actualiza sola. En una rama nueva de la app: `node scripts/update-workspace.mjs <ruta-de-uptech-factory>` muestra qué cambiaría y `--apply` lo copia (skills, agentes, hooks, plantillas, check y CI). No toca su código, specs, diseño, marca, `CLAUDE.md`/`AGENTS.md` ni la constitución; esos se fusionan con Claude conservando lo propio de la app.
+Cada app es una copia: no se actualiza sola. En una rama nueva de la app: `node scripts/update-workspace.mjs <ruta-de-uptech-factory>` muestra qué cambiaría y `--apply` lo copia (skills, agentes, hooks, plantillas, check y CI; el `.mcp.json` solo si falta). No toca su código, specs, diseño, marca, `CLAUDE.md`/`AGENTS.md` ni la constitución; esos se fusionan con Claude conservando lo propio de la app.
