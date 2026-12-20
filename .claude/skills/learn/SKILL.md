@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Revisa la conversación y lista cada corrección que hizo la persona ("no uses X", "ese texto es muy formal", "esto siempre va así"). Para cada una, elige el nivel más alto donde se pueda fijar:
 
-1. **Check determinista**: una regla en `scripts/guard.mjs`, un test o una regla de lint que falle si se repite. Siempre la primera opción.
+1. **Check determinista**: una regla en `scripts/guard.mjs` (en apps creadas desde un kit), un test o una regla de lint que falle si se repite. Siempre la primera opción.
 2. **Estructura**: un componente, helper o tipo que haga que el camino correcto sea el fácil.
 3. **Skill**: una línea en la skill que corresponda (`brand` para tono y estilo, `design-pass`, `interview`, `ship`), en "Reglas" o "Nunca".
 4. **AGENTS.md**: solo si no encaja en nada de lo anterior y es algo que el código no muestra. Sección "Trampas conocidas".

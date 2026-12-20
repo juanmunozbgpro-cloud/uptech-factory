@@ -17,7 +17,7 @@ Comparas lo construido con el diseño de Claude Design y lo corriges. Ejecuta to
 1. Añade a `e2e/routes.ts` cada pantalla de la feature, con un `prepare` para sus estados (vacío, con datos difíciles: textos larguísimos, correos sin espacios, sin foto, muchas filas).
 2. Con la app levantada (`npm run dev` en segundo plano): `E2E_BASE_URL=http://localhost:3000 npx playwright test --project=screens`. Mide cada pantalla a 320, 375, 1440 y en oscuro: desborde, elementos que tapan, contraste y errores de consola. Lo que reporte se arregla; no se silencia (`data-contrast-ok` solo para texto sobre imagen ya revisado a ojo).
 3. Copia las capturas de `test-results/screens/` a `specs/<feature>/evidence/`.
-4. `node scripts/guard.mjs --slop`: revisa cada aviso de "cara de IA".
+4. `node scripts/guard.mjs --slop` (en apps creadas desde un kit): revisa cada aviso de "cara de IA".
 
 ## 3. Comparación
 Mira cada captura junto a la pantalla del handoff y anota diferencias concretas: jerarquía, espaciado, tipografía, color, alineación, iconos, textos, estados que faltan. Revisa además:
