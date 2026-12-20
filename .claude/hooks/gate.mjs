@@ -3,7 +3,7 @@
 // En Stop, si el repo está idéntico al último estado que pasó en verde, no repite el check.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 let input = {};
@@ -19,8 +19,9 @@ function fingerprint() {
   const head = git("rev-parse", "HEAD");
   if (head.status !== 0) return null;
   const h = createHash("sha1").update(head.stdout).update(git("diff", "HEAD").stdout ?? "");
-  for (const f of (git("ls-files", "-o", "--exclude-standard").stdout ?? "").split("\n").filter(Boolean)) {
-    try { const s = statSync(join(root, f)); h.update(`${f}:${s.size}:${s.mtimeMs}`); } catch {}
+  // -z: nombres sin escapar (tildes, espacios). Se hashea el contenido, no el tamaño ni la fecha.
+  for (const f of (git("ls-files", "-z", "-o", "--exclude-standard").stdout ?? "").split("\0").filter(Boolean)) {
+    try { h.update(f).update(readFileSync(join(root, f))); } catch { h.update(`${f}:ilegible`); }
   }
   return h.digest("hex");
 }
